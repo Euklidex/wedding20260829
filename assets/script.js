@@ -10,11 +10,19 @@
 // Jazyk sa určuje s touto prioritou:
 //   1. URL parameter ?lang=sk|cs alebo ?l=sk|cs (pre QR kódy)
 //   2. localStorage 'lang' (uložený výber z minula)
-//   3. Default 'sk'
+//   3. Región návštevníka — časová zóna, potom jazyk prehliadača
+//   4. Default 'sk'
 (function () {
   const SUPPORTED = ['sk', 'cs'];
   const DEFAULT_LANG = 'sk';
   const STORAGE_KEY = 'lang';
+
+  // Česko → čeština, Slovensko → slovenčina. Iná zóna = necháme rozhodnúť
+  // jazyk prehliadača a nakoniec DEFAULT_LANG.
+  const TZ_LANG = {
+    'Europe/Prague': 'cs',
+    'Europe/Bratislava': 'sk',
+  };
 
   function getLangFromUrl() {
     try {
@@ -33,8 +41,30 @@
     return null;
   }
 
+  // Odkiaľ hosť pristupuje. Zámerne bez externej IP geolokácie — žiadny cudzí
+  // request pri načítaní, žiadne čakanie na odpoveď a IP adresy hostí neputujú
+  // tretej strane. Časová zóna je pri desktope aj mobile spoľahlivý ukazovateľ
+  // regiónu, jazyk prehliadača ju dopĺňa pre hostí v zahraničí.
+  function getLangFromRegion() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (TZ_LANG[tz]) return TZ_LANG[tz];
+    } catch (e) { /* starý prehliadač bez Intl */ }
+
+    // Prijímame 'cs', 'cs-CZ', 'sk-SK', ale aj 'en-CZ' či 'de-SK'.
+    const tags = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const tag of tags) {
+      const t = tag.toLowerCase();
+      if (t.startsWith('cs') || t.endsWith('-cz')) return 'cs';
+      if (t.startsWith('sk') || t.endsWith('-sk')) return 'sk';
+    }
+    return null;
+  }
+
   function getInitialLang() {
-    return getLangFromUrl() || getSavedLang() || DEFAULT_LANG;
+    return getLangFromUrl() || getSavedLang() || getLangFromRegion() || DEFAULT_LANG;
   }
 
   function saveLang(lang) {

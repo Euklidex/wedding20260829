@@ -10,7 +10,7 @@ Statická HTML webstránka — svadobná pozvánka pre hostí svadby **Veroniky 
 
 - **Termín svadby:** sobota **29. 8. 2026**, obrad o **15:00**
 - **Miesto:** Statek Opajda · Horní Rožínka 4 · 592 51 Dolní Rožínka · Kraj Vysočina, ČR
-- **Jazyky webu:** **slovenčina (primárny)** a **čeština (sekundárny)**. Východiskový jazyk pri prvom načítaní je SK. Preferencia sa ukladá do `localStorage` pod kľúčom `lang`.
+- **Jazyky webu:** **slovenčina (primárny)** a **čeština (sekundárny)**. Pri prvej návšteve sa jazyk určí podľa regiónu hosťa (ČR → CZ, SR → SK, inak SK) — viď [Sekcia 8](#8-i18n-workflow--dvojjazyčné-texty). Preferencia sa ukladá do `localStorage` pod kľúčom `lang`.
 - **Jazyk pre komunikáciu s ľudským vývojárom:** slovenčina
 
 ### Cieľ webu
@@ -157,7 +157,12 @@ Pri načítaní stránky JS určí jazyk v tomto poradí:
 
 1. **URL parameter** — `?lang=sk`, `?lang=cs`, alebo skrátene `?l=sk`, `?l=cs`. Najvyššia priorita.
 2. **localStorage** — uložený jazyk z predchádzajúcej návštevy (kľúč `lang`).
-3. **Default** — `sk`.
+3. **Región hosťa** (funkcia `getLangFromRegion()` v `assets/script.js`):
+   - **časová zóna** — `Europe/Prague` → `cs`, `Europe/Bratislava` → `sk` (tabuľka `TZ_LANG`).
+   - ak zóna nie je ani jedna z nich, rozhoduje **jazyk prehliadača** (`navigator.languages`) — pre hostí, čo pristupujú zo zahraničia. Berie sa `cs*`/`sk*` aj región v tagu (`en-CZ`, `de-SK`).
+4. **Default** — `sk` (keď región nie je ani český, ani slovenský).
+
+**Prečo nie IP geolokácia:** vedome sa nepoužíva žiadna externá geo-API. Znamenala by cudzí request pri každom načítaní, čakanie na odpoveď (a teda blikanie textu) a IP adresy hostí by putovali tretej strane. Časová zóna dá rovnaký výsledok offline a okamžite. Ak by v budúcnosti pribudol tretí jazyk s nejednoznačnou zónou, doplň riadok do `TZ_LANG`.
 
 Vybraný jazyk sa **vždy uloží do `localStorage`**, takže ak hosť otvorí stránku cez QR (`?lang=cs`) a potom prejde na inú podstránku bez parametra, jazyk pretrvá. Klik na vlajočku v navigácii tiež uloží voľbu do `localStorage`.
 
@@ -171,6 +176,8 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 | Česká     | `https://<vasa-domena>/?lang=cs` (alebo `?l=cs`) |
 
 **Tip pre kratšie QR kódy:** používaj `?l=sk` / `?l=cs` — kratšia URL = jednoduchší QR kód = lepšia čitateľnosť na papieri pri menšej veľkosti.
+
+Parameter v QR má stále zmysel aj po zavedení detekcie regiónu: prebije ju (je vyššie v priorite) a poistí správny jazyk aj u hosťa, čo má napr. telefón nastavený na inú zónu.
 
 ### Príklady
 
@@ -244,7 +251,8 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 | Nasadenie na hosting + doména | Sekcia 2 — dopíš URL a hosting provider |
 | Zmena štruktúry priečinkov / premenovanie zložky obrázkov | Sekcia 3 |
 | Nová dohoda s nevestou/ženíchom o postupe (napr. „obrázky vždy zmenši pred commitom") | Sekcia 7 (Pravidlá pre úpravy) |
-| Pridanie ďalšieho jazyka (EN, DE…) | Sekcia 1 + Sekcia 8 (doplň návod) + Sekcia 2 |
+| Pridanie ďalšieho jazyka (EN, DE…) | Sekcia 1 + Sekcia 8 (doplň návod, vrátane `TZ_LANG`) + Sekcia 2 |
+| Zmena logiky určenia jazyka (`TZ_LANG`, priorita, detekcia) | Sekcia 8 — uprav zoznam priority aj vysvetlenie |
 | Pridanie nového textu / sekcie / stránky | **POVINNÉ:** texty v SK aj CZ podľa pravidiel v Sekcii 8 |
 | Zmena prekladového kľúča / atribútu (`data-sk`, `data-cs`…) | Sekcia 8 — uprav príklady aj checklist |
 
@@ -271,5 +279,5 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 
 ---
 
-*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026); kontakty presunuté do `prakticke.html#kontakt`.*
+*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa.*
 *Pri každej zmene v projekte aktualizuj aj tento dátum.*
