@@ -25,7 +25,7 @@ Hostia majú na jednom mieste nájsť všetko potrebné: kde a kedy to je, ako s
 - **Google Fonts:** Cormorant Garamond (nadpisy) + Inter (telo).
 - **Externé služby:**
   - Google Maps embed (mapa miesta).
-- **Hosting:** zatiaľ neuvedené (web sa otvára priamo cez `index.html` alebo cez ľubovoľný statický hosting — GitHub Pages, Netlify a pod.).
+- **Hosting:** GitHub Pages z repozitára <https://github.com/Euklidex/wedding20260829> (branch `master`), doména **hromadkastesti.eu** je nastavená cez súbor `CNAME` v roote — **nemazať ho**, inak doména prestane fungovať. Push do `master` = zverejnenie zmeny hosťom.
 
 ### Ako spustiť lokálne
 Stačí otvoriť `index.html` v prehliadači, alebo:
@@ -41,8 +41,7 @@ python -m http.server 8000
 
 ```
 wedding20260829/
-├── index.html        # ⚠️ AKTUÁLNE = dočasná „pracujeme na webe" stránka (viď poznámku nižšie)
-├── index-full.html   # Skutočná domovská stránka — hero, countdown, prehľad sekcií
+├── index.html        # Domovská stránka — hero, countdown, prehľad sekcií
 ├── miesto.html       # Statek Opajda — popis, adresa, galéria
 ├── program.html      # Časový plán dňa (12:30 → 02:00)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
@@ -50,7 +49,9 @@ wedding20260829/
 ├── favicon.svg       # Favicon — dva spojené svadobné prstene (cream + žltý) na tmavozelenom rounded square. Path-only (žiadny &lt;text&gt;), aby fungoval vo všetkých prehliadačoch.
 ├── assets/
 │   ├── style.css     # Všetky štýly, CSS premenné na začiatku (paleta)
-│   └── script.js     # Mobilné menu, countdown, fade-in pri scrollovaní
+│   └── script.js     # i18n + detekcia jazyka, mobilné menu, countdown, lightbox, fade-in
+├── files/
+│   └── wedding_edited.png   # Hero foto na domovskej stránke
 └── Opajda_files/     # Fotografie miesta (webp) — © opajda.cz
     ├── Opajda_files/
     ├── Krcma_files/
@@ -60,22 +61,14 @@ wedding20260829/
     └── ikony/
 ```
 
-### ⚠️ Dočasná zámena: `index.html` ↔ `index-full.html`
+### Nasadenie
 
-Kým web nie je hotový, **`index.html` je dočasná „pracujeme na webe" placeholder stránka**. Skutočná domovská stránka je uložená ako **`index-full.html`** a čaká na svoj návrat.
+Web je **plne nasadený** — `index.html` je skutočná domovská stránka. Dočasná „pracujeme na webe" placeholder stránka bola **zrušená 2026-08-04** (ak by ju niekto potreboval, je v `git log`).
 
-**Nasadenie na doménu počas prípravy:** nahraj LEN súbory potrebné pre placeholder — `index.html`, `assets/style.css`, `assets/script.js`, `files/wedding_edited.png`. Ostatné HTML stránky (miesto, program, doprava, prakticke) v tejto fáze **nenasadzuj**, lebo by hostia mohli prísť priamo na ne a videli by „rozrobený" web.
-
-**Návrat k plnej verzii** (keď bude všetko hotové): premenuj naspäť, ideálne cez git:
-```
-git mv index.html priprava.html      # alebo zmaž ak už netreba
-git mv index-full.html index.html
-```
-
-Vnútorné odkazy v ostatných HTML stránkach (`<a href="index.html">`) ostávajú zámerne nezmenené — po spätnom premenovaní budú opäť ukazovať na správnu domovskú stránku.
+Nasadzuj **všetky** HTML stránky spolu s `assets/`, `files/`, `Opajda_files/`, `favicon.svg` a `CNAME`.
 
 ### Spoločné prvky všetkých HTML stránok
-Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 6 HTML súborov**.
+Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 5 HTML súborov**.
 
 Aktívny odkaz v navigácii sa vyznačuje cez `class="active"` — každá stránka má `active` len pri svojom odkaze.
 
@@ -98,15 +91,16 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 | Miesto | Statek Opajda, Horní Rožínka 4 | `miesto.html`, `doprava.html`, footer |
 | Telefón nevesty | +420 775 335 536 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
-| Cieľový čas countdownu | `2026-08-29T15:00:00+02:00` | `assets/script.js` riadok ~20 |
+| Cieľový čas countdownu | `2026-08-29T15:00:00+02:00` | `assets/script.js` (blok „Countdown") |
+| Doména | hromadkastesti.eu | `CNAME` |
 
 ---
 
 ## 5. Externé služby / placeholdery
 
-Tieto miesta **čakajú na finálne hodnoty od nevesty/ženícha**:
+Momentálne **nič nečaká na doplnenie** — Google Forms placeholder zmizol spolu s RSVP, hosting aj doména sú vyriešené (viď Sekcia 2).
 
-1. **Hosting** — zatiaľ nie je doménový pôvod. Pri nasadení skontroluj relatívne cesty k obrázkom (`Opajda_files/...`) a fontom.
+Ak sem niečo pribudne (analytics, mail provider, fotogaléria od fotografa…), zapíš to aj do Sekcie 2.
 
 ---
 
@@ -279,5 +273,5 @@ Parameter v QR má stále zmysel aj po zavedení detekcie regiónu: prebije ju (
 
 ---
 
-*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa.*
+*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa, zrušená dočasná placeholder stránka a plná verzia sa stala domovskou (`index.html`), doplnený hosting a doména.*
 *Pri každej zmene v projekte aktualizuj aj tento dátum.*
