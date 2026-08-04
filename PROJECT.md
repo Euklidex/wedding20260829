@@ -42,7 +42,6 @@ python -m http.server 8000
 ```
 wedding20260829/
 ├── index.html        # Domovská stránka — hero, countdown, prehľad sekcií
-├── miesto.html       # Statek Opajda — popis, adresa, galéria
 ├── program.html      # Časový plán dňa (13:00 → 19:00 a voľná zábava)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
 ├── prakticke.html    # Dress code, darčeky, galéria, FAQ, kontakty (#kontakt)
@@ -68,7 +67,7 @@ Web je **plne nasadený** — `index.html` je skutočná domovská stránka. Do�
 Nasadzuj **všetky** HTML stránky spolu s `assets/`, `files/`, `Opajda_files/`, `favicon.svg` a `CNAME`.
 
 ### Spoločné prvky všetkých HTML stránok
-Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 5 HTML súborov**.
+Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 4 HTML súborov**.
 
 Aktívny odkaz v navigácii sa vyznačuje cez `class="active"` — každá stránka má `active` len pri svojom odkaze.
 
@@ -90,8 +89,8 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 | Čas obradu | 15:00 | `program.html`, countdown v `script.js` |
 | Príchod hostí zo Slovenska | 13:00 (hodina navyše na ubytovanie a prezlečenie; obed odporúčame cestou) | `program.html` |
 | Príchod hostí z Česka | 14:00 | `program.html` |
-| Miesto | Statek Opajda, Horní Rožínka 4 | `miesto.html`, `doprava.html`, footer |
-| Telefón nevesty | +420 775 335 536 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
+| Miesto | Statek Opajda, Horní Rožínka 4 | `doprava.html` (mapa + adresa), footer |
+| Telefón nevesty | +420 606 574 276 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Cieľový čas countdownu | `2026-08-29T15:00:00+02:00` | `assets/script.js` (blok „Countdown") |
 | Doména | hromadkastesti.eu | `CNAME` |
@@ -111,9 +110,11 @@ Ak sem niečo pribudne (analytics, mail provider, fotogaléria od fotografa…),
 CSS premenné v `assets/style.css` (`:root`):
 
 - `--bg: #FAF6E7` (krémová)
+- `--surface: #FAF6E7` — **zámerne rovnaká ako `--bg`**. Celý web má jednotné pozadie; karty, bloky a countdown pruh oddeľuje len rámik `--border`. Nedávaj sem svetlejší odtieň, inak nadpisy sekcií a kvietkové oddeľovače opäť vytvoria viditeľné pruhy (riešené 2026-08-04).
 - `--accent-1: #C7B458` (slnečná žltá)
 - `--accent-2: #6B8E4E` (lúčna zeleň)
 - `--text: #3D3225` (hnedá)
+- `--border: #E5DCC3` — jediné, čo vizuálne ohraničuje karty a bloky
 - Fonty: `Cormorant Garamond` (nadpisy, kurzíva pre `&`), `Inter` (telo)
 
 Štýl: prírodný, „lúka + slnko", letná svadba na statku. Vyhýbať sa formálnym/plesovým prvkom.
@@ -127,7 +128,7 @@ CSS premenné v `assets/style.css` (`:root`):
 3. **Slovenčina je primárny jazyk.** HTML súbor má `<html lang="sk">`, viditeľný (default) text v HTML je slovenský. Český preklad je v `data-cs` atribútoch.
 4. **Žiadny build krok.** Neinštaluj `npm`/`webpack`/Tailwind atď. Projekt je úmyselne statický.
 5. **Obrázky** ukladaj do `Opajda_files/` (existujúca štruktúra) alebo vytvor novú podsložku. Preferuj `.webp`.
-6. **Kredity fotografií** — fotky sú © `opajda.cz`. Pri pridávaní galérií nezabudni zachovať atribúciu (vidno v `miesto.html` a `prakticke.html`).
+6. **Kredity fotografií** — fotky sú © `opajda.cz`. Pri pridávaní galérií nezabudni zachovať atribúciu (vidno v `prakticke.html`).
 7. **Žiadne emoji v kóde, len v UI** kde sú zámerne (ikony v `info-block h3 .icon`).
 8. **Komentáre v kóde** — minimum, len ak je dôvod „prečo" nezrejmý.
 9. **Citlivé údaje** — telefónne čísla a e-maily sú zámerne uvedené v `prakticke.html` (svadobní hostia). Necommituj iné súkromné údaje (interné poznámky, finančné info, zoznamy hostí s adresami).
@@ -270,7 +271,7 @@ Parameter v QR má stále zmysel aj po zavedení detekcie regiónu: prebije ju (
 
 ## 10. Kontakt na majiteľov projektu
 
-- **Nevesta:** Veronika — +420 775 335 536, veronikavrbkova10@gmail.com
+- **Nevesta:** Veronika — +420 606 574 276, veronikavrbkova10@gmail.com
 - **Ženích:** Matúš — +420 727 965 742, hromadkam@gmail.com (technický kontakt pre web)
 
 ---

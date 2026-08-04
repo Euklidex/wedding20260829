@@ -5,7 +5,8 @@
 
 :root {
   --bg:        #FAF6E7;
-  --surface:   #FFFDF5;
+  --surface:   #FAF6E7;   /* zámerne rovnaká ako --bg — celý web má jednotné pozadie,
+                             karty a bloky oddeľuje len --border */
   --accent-1:  #C7B458;   /* slnečná žltá */
   --accent-1-dark: #A8953F;
   --accent-2:  #6B8E4E;   /* lúčna zeleň */
