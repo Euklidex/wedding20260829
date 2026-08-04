@@ -705,61 +705,6 @@ section {
   font-size: 1rem;
 }
 
-/* ============ RSVP page ============ */
-.rsvp-hero {
-  text-align: center;
-  padding: 5rem 1.5rem 3rem;
-}
-.rsvp-deadline {
-  display: inline-block;
-  padding: 0.5rem 1.2rem;
-  background: var(--accent-1);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
-}
-.questions-list {
-  max-width: 720px;
-  margin: 2rem auto 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: q;
-}
-.questions-list li {
-  counter-increment: q;
-  padding: 1.2rem 1.2rem 1.2rem 4rem;
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 0.8rem;
-}
-.questions-list li::before {
-  content: counter(q);
-  position: absolute;
-  left: 1.2rem;
-  top: 1rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--accent-2);
-  color: #FFF8E5;
-  font-family: var(--font-head);
-  font-size: 1.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.questions-list strong { display: block; margin-bottom: 0.2rem; }
-.questions-list .hint {
-  font-size: 0.88rem;
-  color: var(--text-soft);
-  font-style: italic;
-}
-
 /* ============ FOOTER ============ */
 footer {
   text-align: center;

@@ -14,7 +14,7 @@ Statická HTML webstránka — svadobná pozvánka pre hostí svadby **Veroniky 
 - **Jazyk pre komunikáciu s ľudským vývojárom:** slovenčina
 
 ### Cieľ webu
-Hostia majú na jednom mieste nájsť všetko potrebné: kde a kedy to je, ako sa tam dostať, kde prespať, čo si obliecť, ako potvrdiť účasť (RSVP).
+Hostia majú na jednom mieste nájsť všetko potrebné: kde a kedy to je, ako sa tam dostať, kde prespať, čo si obliecť a na koho sa obrátiť, keď treba niečo nahlásiť.
 
 ---
 
@@ -24,7 +24,6 @@ Hostia majú na jednom mieste nájsť všetko potrebné: kde a kedy to je, ako s
 - HTML 5 + CSS 3 + jeden `assets/script.js` (vanilla JS).
 - **Google Fonts:** Cormorant Garamond (nadpisy) + Inter (telo).
 - **Externé služby:**
-  - Google Forms (RSVP formulár) — viď [Sekcia 5](#5-externé-služby--placeholdery).
   - Google Maps embed (mapa miesta).
 - **Hosting:** zatiaľ neuvedené (web sa otvára priamo cez `index.html` alebo cez ľubovoľný statický hosting — GitHub Pages, Netlify a pod.).
 
@@ -47,8 +46,7 @@ wedding20260829/
 ├── miesto.html       # Statek Opajda — popis, adresa, galéria
 ├── program.html      # Časový plán dňa (12:30 → 02:00)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
-├── prakticke.html    # Dress code, darčeky, galéria, FAQ
-├── rsvp.html         # Odkaz na Google Forms + zoznam otázok + kontakty
+├── prakticke.html    # Dress code, darčeky, galéria, FAQ, kontakty (#kontakt)
 ├── favicon.svg       # Favicon — dva spojené svadobné prstene (cream + žltý) na tmavozelenom rounded square. Path-only (žiadny &lt;text&gt;), aby fungoval vo všetkých prehliadačoch.
 ├── assets/
 │   ├── style.css     # Všetky štýly, CSS premenné na začiatku (paleta)
@@ -66,7 +64,7 @@ wedding20260829/
 
 Kým web nie je hotový, **`index.html` je dočasná „pracujeme na webe" placeholder stránka**. Skutočná domovská stránka je uložená ako **`index-full.html`** a čaká na svoj návrat.
 
-**Nasadenie na doménu počas prípravy:** nahraj LEN súbory potrebné pre placeholder — `index.html`, `assets/style.css`, `assets/script.js`, `files/wedding_edited.png`. Ostatné HTML stránky (miesto, program, doprava, prakticke, rsvp) v tejto fáze **nenasadzuj**, lebo by hostia mohli prísť priamo na ne a videli by „rozrobený" web.
+**Nasadenie na doménu počas prípravy:** nahraj LEN súbory potrebné pre placeholder — `index.html`, `assets/style.css`, `assets/script.js`, `files/wedding_edited.png`. Ostatné HTML stránky (miesto, program, doprava, prakticke) v tejto fáze **nenasadzuj**, lebo by hostia mohli prísť priamo na ne a videli by „rozrobený" web.
 
 **Návrat k plnej verzii** (keď bude všetko hotové): premenuj naspäť, ideálne cez git:
 ```
@@ -98,9 +96,8 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 | Dátum | 29. 8. 2026 (sobota) | všade |
 | Čas obradu | 15:00 | `program.html`, countdown v `script.js` |
 | Miesto | Statek Opajda, Horní Rožínka 4 | `miesto.html`, `doprava.html`, footer |
-| RSVP deadline | **30. 6. 2026** | `index.html`, `rsvp.html` |
-| Telefón nevesty | +420 775 335 536 (veronikavrbkova10@gmail.com) | `rsvp.html` |
-| Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `rsvp.html` |
+| Telefón nevesty | +420 775 335 536 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
+| Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Cieľový čas countdownu | `2026-08-29T15:00:00+02:00` | `assets/script.js` riadok ~20 |
 
 ---
@@ -109,12 +106,7 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 
 Tieto miesta **čakajú na finálne hodnoty od nevesty/ženícha**:
 
-1. **Google Forms URL pre RSVP**
-   - Súbor: `rsvp.html`, riadok ~47
-   - Placeholder: `https://forms.gle/VASE_URL_TU`
-   - Treba: vytvoriť formulár na <https://forms.google.com> podľa otázok zo sekcie *„Na čo sa budeme pýtať"* v `rsvp.html` a vložiť skutočný odkaz.
-
-2. **Hosting** — zatiaľ nie je doménový pôvod. Pri nasadení skontroluj relatívne cesty k obrázkom (`Opajda_files/...`) a fontom.
+1. **Hosting** — zatiaľ nie je doménový pôvod. Pri nasadení skontroluj relatívne cesty k obrázkom (`Opajda_files/...`) a fontom.
 
 ---
 
@@ -142,7 +134,8 @@ CSS premenné v `assets/style.css` (`:root`):
 6. **Kredity fotografií** — fotky sú © `opajda.cz`. Pri pridávaní galérií nezabudni zachovať atribúciu (vidno v `miesto.html` a `prakticke.html`).
 7. **Žiadne emoji v kóde, len v UI** kde sú zámerne (ikony v `info-block h3 .icon`).
 8. **Komentáre v kóde** — minimum, len ak je dôvod „prečo" nezrejmý.
-9. **Citlivé údaje** — telefónne čísla a e-maily sú zámerne uvedené v `rsvp.html` (svadobní hostia). Necommituj iné súkromné údaje (interné poznámky, finančné info, zoznamy hostí s adresami).
+9. **Citlivé údaje** — telefónne čísla a e-maily sú zámerne uvedené v `prakticke.html` (svadobní hostia). Necommituj iné súkromné údaje (interné poznámky, finančné info, zoznamy hostí s adresami).
+10. **🚫 ŽIADNY RSVP FORMULÁR.** Web zámerne **nemá** RSVP stránku, Google Forms ani deadline na potvrdenie účasti — zrušené na výslovné želanie ženícha (2026-08-04). Namiesto toho hostia kontaktujú novomanželov priamo (telefón/e-mail v `prakticke.html#kontakt`) — či ide o alergie, vegetariánsku stravu, ubytovanie, stan alebo spoločnú dopravu. **Nepridávaj RSVP späť ani „pre poriadok"**, kým to ženích výslovne nevyžiada.
 
 ---
 
@@ -188,9 +181,9 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 
 **Text s HTML vnútri (`<strong>`, `<br>`):**
 ```html
-<p data-sk-html="Potvrďte účasť do <strong>30. júna 2026</strong>."
-   data-cs-html="Potvrďte účast do <strong>30. června 2026</strong>.">
-  Potvrďte účasť do <strong>30. júna 2026</strong>.
+<p data-sk-html="Obrad začína o <strong>15:00</strong>, príďte prosím o chvíľku skôr."
+   data-cs-html="Obřad začíná v <strong>15:00</strong>, přijďte prosím o chvilku dřív.">
+  Obrad začína o <strong>15:00</strong>, príďte prosím o chvíľku skôr.
 </p>
 ```
 
@@ -244,9 +237,7 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 | Zmena v projekte | Čo aktualizovať v `PROJECT.md` |
 |---|---|
 | Zmena dátumu / času svadby / miesta | Sekcia 4 (Kľúčové údaje) + skontroluj countdown v `script.js` |
-| Zmena kontaktov (telefón, e-mail) | Sekcia 4 |
-| Zmena RSVP deadline | Sekcia 4 |
-| Doplnenie Google Forms URL | Sekcia 5 — označ ako vybavené (alebo zmaž z placeholderov) |
+| Zmena kontaktov (telefón, e-mail) | Sekcia 4 + `prakticke.html#kontakt` |
 | Pridanie / odobranie HTML stránky | Sekcia 3 (Štruktúra súborov) + skontroluj, či je v navigácii vo všetkých stránkach |
 | Pridanie novej externej služby (analytics, mail provider, hosting…) | Sekcia 2 (Technický stack) + Sekcia 5 |
 | Zmena palety farieb / fontov | Sekcia 6 |
@@ -280,5 +271,5 @@ Pripravte si **dva varianty** QR kódu — jeden pre slovenských hostí, jeden 
 
 ---
 
-*Posledná aktualizácia tohto súboru: 2026-05-18 — pridaná dvojjazyčnosť SK/CZ (Sekcia 8), posunutý čas obradu na 15:00.*
+*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026); kontakty presunuté do `prakticke.html#kontakt`.*
 *Pri každej zmene v projekte aktualizuj aj tento dátum.*
