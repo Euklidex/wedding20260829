@@ -81,6 +81,8 @@
         document.title = val;
       } else if (el.tagName === 'META') {
         el.setAttribute('content', val);
+      } else if (el.tagName === 'IFRAME') {
+        el.setAttribute('title', val);
       } else {
         el.textContent = val;
       }
@@ -200,12 +202,30 @@
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.innerHTML =
-    '<button class="lightbox-btn lightbox-close" aria-label="Zavrieť">&times;</button>' +
-    '<button class="lightbox-btn lightbox-prev"  aria-label="Predchádzajúca">&lsaquo;</button>' +
-    '<button class="lightbox-btn lightbox-next"  aria-label="Nasledujúca">&rsaquo;</button>' +
+    '<button class="lightbox-btn lightbox-close">&times;</button>' +
+    '<button class="lightbox-btn lightbox-prev">&lsaquo;</button>' +
+    '<button class="lightbox-btn lightbox-next">&rsaquo;</button>' +
     '<img class="lightbox-img" alt="">' +
     '<div class="lightbox-counter"></div>';
   document.body.appendChild(lb);
+
+  // Lightbox vzniká až v JS, takže jeho aria-labely nevie preložiť engine
+  // nad data-sk/data-cs — dopĺňame ich podľa aktuálneho jazyka.
+  const LB_LABELS = {
+    sk: { close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Nasledujúca' },
+    cs: { close: 'Zavřít',  prev: 'Předchozí',      next: 'Následující' }
+  };
+  function applyLbLabels() {
+    const l = LB_LABELS[document.documentElement.lang] || LB_LABELS.sk;
+    lb.querySelector('.lightbox-close').setAttribute('aria-label', l.close);
+    lb.querySelector('.lightbox-prev').setAttribute('aria-label', l.prev);
+    lb.querySelector('.lightbox-next').setAttribute('aria-label', l.next);
+  }
+  applyLbLabels();
+  // Sledujeme lang na <html>, ktorý nastavuje i18n engine — klik na vlajočku
+  // nestačí, tento blok sa registruje skôr než engine a čítal by starý jazyk.
+  new MutationObserver(applyLbLabels)
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   const imgEl = lb.querySelector('.lightbox-img');
   const counter = lb.querySelector('.lightbox-counter');
