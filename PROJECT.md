@@ -44,7 +44,7 @@ wedding20260829/
 ├── index.html        # Domovská stránka — hero, countdown, prehľad sekcií
 ├── program.html      # Časový plán dňa (13:00 → 19:00 a voľná zábava)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
-├── prakticke.html    # Dress code, darčeky, galéria, FAQ, kontakty (#kontakt)
+├── prakticke.html    # Dress code, darčeky, FAQ, kontakty (#kontakt)
 ├── favicon.svg       # Favicon — dva spojené svadobné prstene (cream + žltý) na tmavozelenom rounded square. Path-only (žiadny &lt;text&gt;), aby fungoval vo všetkých prehliadačoch.
 ├── assets/
 │   ├── style.css     # Všetky štýly, CSS premenné na začiatku (paleta)
@@ -90,6 +90,7 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 | Príchod hostí zo Slovenska | 13:00 (hodina navyše na ubytovanie a prezlečenie; obed odporúčame cestou) | `program.html` |
 | Príchod hostí z Česka | 14:00 | `program.html` |
 | Miesto | Statek Opajda, Horní Rožínka 4 | `doprava.html` (mapa + adresa), footer |
+| Druhé ubytovanie | Hostinec u Augustina, Rožná 27, 592 52 Rožná — <https://uaugustina.cz>, 8 km / ~11 min od statku. Rezervácie riešia novomanželia, hostia si nič nezariaďujú. | `doprava.html` |
 | Telefón nevesty | +420 606 574 276 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Cieľový čas countdownu | `2026-08-29T15:00:00+02:00` | `assets/script.js` (blok „Countdown") |
@@ -128,11 +129,12 @@ CSS premenné v `assets/style.css` (`:root`):
 3. **Slovenčina je primárny jazyk.** HTML súbor má `<html lang="sk">`, viditeľný (default) text v HTML je slovenský. Český preklad je v `data-cs` atribútoch.
 4. **Žiadny build krok.** Neinštaluj `npm`/`webpack`/Tailwind atď. Projekt je úmyselne statický.
 5. **Obrázky** ukladaj do `Opajda_files/` (existujúca štruktúra) alebo vytvor novú podsložku. Preferuj `.webp`.
-6. **Kredity fotografií** — fotky sú © `opajda.cz`. Pri pridávaní galérií nezabudni zachovať atribúciu (vidno v `prakticke.html`).
-7. **Žiadne emoji v kóde, len v UI** kde sú zámerne (ikony v `info-block h3 .icon`).
-8. **Komentáre v kóde** — minimum, len ak je dôvod „prečo" nezrejmý.
-9. **Citlivé údaje** — telefónne čísla a e-maily sú zámerne uvedené v `prakticke.html` (svadobní hostia). Necommituj iné súkromné údaje (interné poznámky, finančné info, zoznamy hostí s adresami).
-10. **🚫 ŽIADNY RSVP FORMULÁR.** Web zámerne **nemá** RSVP stránku, Google Forms ani deadline na potvrdenie účasti — zrušené na výslovné želanie ženícha (2026-08-04). Namiesto toho hostia kontaktujú novomanželov priamo (telefón/e-mail v `prakticke.html#kontakt`) — či ide o alergie, vegetariánsku stravu, ubytovanie, stan alebo spoločnú dopravu. **Nepridávaj RSVP späť ani „pre poriadok"**, kým to ženích výslovne nevyžiada.
+6. **Kredity fotografií** — fotky sú © `opajda.cz`. Web momentálne **nemá galériu** (zrušená 2026-08-05), fotky sa používajú len ako pozadia hero sekcií a kariet, a atribúcia nie je nikde zobrazená. Ak niekedy pridáš galériu späť, **vráť aj kredit** — CSS pre `.gallery` aj lightbox v `script.js` sú stále pripravené a stačí vložiť `<div class="gallery">` s `.gallery-item` prvkami.
+7. **„Statek Opajda" vs „statok"** — vlastný názov miesta sa píše **po česky „Statek Opajda"** aj v slovenskej verzii (tak sa podnik oficiálne menuje). Ako všeobecné podstatné meno vo vetách sa však používa slovenské **„statok"** („na statku", „na dvore statku"). Rozhodnuté 2026-08-04, neprepisuj vlastný názov na „Statok".
+8. **Žiadne emoji v kóde, len v UI** kde sú zámerne (ikony v `info-block h3 .icon`).
+9. **Komentáre v kóde** — minimum, len ak je dôvod „prečo" nezrejmý.
+10. **Citlivé údaje** — telefónne čísla a e-maily sú zámerne uvedené v `prakticke.html` (svadobní hostia). Necommituj iné súkromné údaje (interné poznámky, finančné info, zoznamy hostí s adresami).
+11. **🚫 ŽIADNY RSVP FORMULÁR.** Web zámerne **nemá** RSVP stránku, Google Forms ani deadline na potvrdenie účasti — zrušené na výslovné želanie ženícha (2026-08-04). Namiesto toho hostia kontaktujú novomanželov priamo (telefón/e-mail v `prakticke.html#kontakt`) — či ide o alergie, vegetariánsku stravu, ubytovanie alebo dopravu. **Nepridávaj RSVP späť ani „pre poriadok"**, kým to ženích výslovne nevyžiada.
 
 ---
 
