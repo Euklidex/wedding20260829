@@ -43,7 +43,7 @@ python -m http.server 8000
 wedding20260829/
 ├── index.html        # Domovská stránka — hero, countdown, prehľad sekcií
 ├── miesto.html       # Statek Opajda — popis, adresa, galéria
-├── program.html      # Časový plán dňa (12:30 → 02:00)
+├── program.html      # Časový plán dňa (13:00 → 19:00 a voľná zábava)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
 ├── prakticke.html    # Dress code, darčeky, galéria, FAQ, kontakty (#kontakt)
 ├── favicon.svg       # Favicon — dva spojené svadobné prstene (cream + žltý) na tmavozelenom rounded square. Path-only (žiadny &lt;text&gt;), aby fungoval vo všetkých prehliadačoch.
@@ -88,6 +88,8 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 | Mená | Veronika & Matúš | všade — nav, hero, footer, title |
 | Dátum | 29. 8. 2026 (sobota) | všade |
 | Čas obradu | 15:00 | `program.html`, countdown v `script.js` |
+| Príchod hostí zo Slovenska | 13:00 (hodina navyše na ubytovanie a prezlečenie; obed odporúčame cestou) | `program.html` |
+| Príchod hostí z Česka | 14:00 | `program.html` |
 | Miesto | Statek Opajda, Horní Rožínka 4 | `miesto.html`, `doprava.html`, footer |
 | Telefón nevesty | +420 775 335 536 (veronikavrbkova10@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
 | Telefón ženícha | +420 727 965 742 (hromadkam@gmail.com) | `prakticke.html` (sekcia `#kontakt`) |
@@ -273,5 +275,5 @@ Parameter v QR má stále zmysel aj po zavedení detekcie regiónu: prebije ju (
 
 ---
 
-*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa, zrušená dočasná placeholder stránka a plná verzia sa stala domovskou (`index.html`), doplnený hosting a doména.*
+*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa, zrušená dočasná placeholder stránka a plná verzia sa stala domovskou (`index.html`), doplnený hosting a doména, rozdelený príchod hostí (SR 13:00 / ČR 14:00).*
 *Pri každej zmene v projekte aktualizuj aj tento dátum.*
