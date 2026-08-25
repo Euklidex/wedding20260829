@@ -25,6 +25,7 @@ Hostia majú na jednom mieste nájsť všetko potrebné: kde a kedy to je, ako s
 - **Google Fonts:** Cormorant Garamond (nadpisy) + Inter (telo).
 - **Externé služby:**
   - Google Maps embed (mapa miesta).
+  - Synology NAS ženícha — zdieľaný priečinok na nahrávanie fotiek a videí od hostí (viď Sekcia 5).
 - **Hosting:** GitHub Pages z repozitára <https://github.com/Euklidex/wedding20260829> (branch `master`), doména **hromadkastesti.eu** je nastavená cez súbor `CNAME` v roote — **nemazať ho**, inak doména prestane fungovať. Push do `master` = zverejnenie zmeny hosťom.
 
 ### Ako spustiť lokálne
@@ -45,12 +46,14 @@ wedding20260829/
 ├── program.html      # Časový plán dňa (13:00 → 19:00 a voľná zábava)
 ├── doprava.html      # Mapa, ako sa dostať, ubytovanie
 ├── prakticke.html    # Dress code, darčeky, FAQ, kontakty (#kontakt)
+├── fotky.html        # Zdieľanie fotiek a videí po svadbe — QR kód + odkaz
 ├── favicon.svg       # Favicon — dva spojené svadobné prstene (cream + žltý) na tmavozelenom rounded square. Path-only (žiadny &lt;text&gt;), aby fungoval vo všetkých prehliadačoch.
 ├── assets/
 │   ├── style.css     # Všetky štýly, CSS premenné na začiatku (paleta)
 │   └── script.js     # i18n + detekcia jazyka, mobilné menu, countdown, lightbox, fade-in
 ├── files/
-│   └── wedding_edited.png   # Hero foto na domovskej stránke
+│   ├── wedding_edited.png   # Hero foto na domovskej stránke
+│   └── qr-fotky.svg         # QR kód na nahrávanie fotiek (viď Sekcia 5)
 └── Opajda_files/     # Fotografie miesta (webp) — © opajda.cz
     ├── Opajda_files/
     ├── Krcma_files/
@@ -67,7 +70,7 @@ Web je **plne nasadený** — `index.html` je skutočná domovská stránka. Do�
 Nasadzuj **všetky** HTML stránky spolu s `assets/`, `files/`, `Opajda_files/`, `favicon.svg` a `CNAME`.
 
 ### Spoločné prvky všetkých HTML stránok
-Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 4 HTML súborov**.
+Každá stránka má **rovnakú navigáciu** (`<nav class="nav">`) a **rovnakú pätu** (`<footer>`). Pri zmene v jednej stránke (napr. pridanie novej sekcie do navigácie) musíš zmenu **premietnuť do všetkých 5 HTML súborov**.
 
 Aktívny odkaz v navigácii sa vyznačuje cez `class="active"` — každá stránka má `active` len pri svojom odkaze.
 
@@ -100,7 +103,23 @@ Aktívny jazyk má `class="active"` a `aria-pressed="true"`. Logiku prepínania 
 
 ## 5. Externé služby / placeholdery
 
-Momentálne **nič nečaká na doplnenie** — Google Forms placeholder zmizol spolu s RSVP, hosting aj doména sú vyriešené (viď Sekcia 2).
+Momentálne **nič nečaká na doplnenie** — hosting aj doména sú vyriešené (viď Sekcia 2).
+
+### Nahrávanie fotiek a videí od hostí (`fotky.html`)
+
+| Čo | Hodnota |
+|---|---|
+| Cieľová URL (v QR kóde a v tlačidle) | `https://hromadkam.synology.me:5001/sharing/tO08ifgz3` |
+| Krátka adresa na prepísanie z papiera | `tinyurl.com/opajda` — presmerúva na tú istú cieľovú URL |
+| QR kód | `files/qr-fotky.svg` — **dodaný ženíchom** (ozdobný štýl s guľatými modulmi a srdiečkami v očiach), prefarbený na `#4F6B38` (`--accent-2-dark`) s pozadím `#FAF6E7` (`--bg`). Kontrast 5,55:1, overené dekodérom. **Neťahaj QR z online generátora za behu** — obrázok je zámerne súčasťou repozitára. |
+
+Ak sa zdieľací odkaz na NAS zmení, **musí sa vygenerovať QR nanovo** — nestačí prepísať text na stránke. Ozdobný QR vytvoril ženích externým generátorom, takže si vyžiadaj nový obrázok od neho; ako núdzové riešenie sa dá vygenerovať obyčajný QR lokálne:
+```powershell
+pip install segno
+python -c "import segno; segno.make('NOVA_URL', error='q').save('files/qr-fotky.svg', scale=1, border=2, dark='#4F6B38', light='#FAF6E7')"
+```
+Po každej výmene QR **over, čo je v ňom naozaj zakódované** (nie len že sa zobrazí) — inak hostia skončia na cudzej adrese.
+
 
 Ak sem niečo pribudne (analytics, mail provider, fotogaléria od fotografa…), zapíš to aj do Sekcie 2.
 
@@ -278,5 +297,5 @@ Parameter v QR má stále zmysel aj po zavedení detekcie regiónu: prebije ju (
 
 ---
 
-*Posledná aktualizácia tohto súboru: 2026-08-04 — úplne zrušený RSVP (stránka, Google Forms, deadline 30. 6. 2026), kontakty presunuté do `prakticke.html#kontakt`, pridaná detekcia jazyka podľa regiónu hosťa, zrušená dočasná placeholder stránka a plná verzia sa stala domovskou (`index.html`), doplnený hosting a doména, rozdelený príchod hostí (SR 13:00 / ČR 14:00).*
+*Posledná aktualizácia tohto súboru: 2026-08-05 — pridaná stránka `fotky.html` (QR kód + odkaz na nahrávanie fotiek a videí hostí), zrušená galéria na `prakticke.html`, dokončená jazyková revízia SK/CZ.*
 *Pri každej zmene v projekte aktualizuj aj tento dátum.*

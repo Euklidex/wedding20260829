@@ -83,6 +83,8 @@
         el.setAttribute('content', val);
       } else if (el.tagName === 'IFRAME') {
         el.setAttribute('title', val);
+      } else if (el.tagName === 'IMG') {
+        el.setAttribute('alt', val);
       } else {
         el.textContent = val;
       }

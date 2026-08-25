@@ -706,6 +706,42 @@ section {
   font-size: 1rem;
 }
 
+/* ============ QR blok (stranka Fotky) ============ */
+.qr-block {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+.qr-code {
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 1.2rem;
+  padding: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.qr-hint {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+.qr-url {
+  margin-top: 1.8rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.qr-url strong {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--accent-2-dark);
+  letter-spacing: 0.5px;
+}
+@media (max-width: 480px) {
+  .qr-code { width: 220px; height: 220px; }
+}
+
 /* ============ FOOTER ============ */
 footer {
   text-align: center;
